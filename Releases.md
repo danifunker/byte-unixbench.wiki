@@ -2,13 +2,13 @@ Current builds of the **UnixBench portable harness**: a single executable that r
 
 The sources and build instructions are in [`UnixBench/portable`](https://github.com/danifunker/byte-unixbench/tree/portable-harness/UnixBench/portable) on the `portable-harness` branch. Its [README](https://github.com/danifunker/byte-unixbench/blob/portable-harness/UnixBench/portable/README.md) has the details for each platform.
 
-*Last updated: 2026-11-15.*
+*Last updated: 2026-11-16.*
 
 ## Releases
 
 | Release | Platforms | Published |
 |---|---|---|
-| [portable-irix6-r2](https://github.com/danifunker/byte-unixbench/releases/tag/portable-irix6-r2) | SGI IRIX 6.2+ (n32, MIPS III/IV) | 2026-11-15 |
+| [portable-irix6-r3](https://github.com/danifunker/byte-unixbench/releases/tag/portable-irix6-r3) | SGI IRIX 6.2+ (n32, MIPS III/IV) | 2026-11-16 |
 | [portable-irix53-r1](https://github.com/danifunker/byte-unixbench/releases/tag/portable-irix53-r1) | SGI IRIX 5.3 (o32, MIPS I/II) | 2026-11-15 |
 | [Test (1.0)](https://github.com/danifunker/byte-unixbench/releases/tag/1.0) | Windows NT 4.0 PowerPC, PINT (NT 4.0 on ARM), MS-DOS, SPARC NetBSD/Solaris | 2026-10-30, assets added later |
 
@@ -18,16 +18,16 @@ Classic Mac OS builds aren't in a GitHub release yet. They're linked below from 
 
 ### SGI IRIX 6.2 and later (n32)
 
-Built with MIPSpro 7.4 on IRIX 6.5.22 from commit `9851605`. All four are dynamically linked and need IRIX 6.2 or later. Release: [portable-irix6-r2](https://github.com/danifunker/byte-unixbench/releases/tag/portable-irix6-r2).
+Built with MIPSpro 7.4 on IRIX 6.5.22 from commit `9df3f9e`. `libm` is linked in statically, so the only shared library they need is `libc.so.1`. They run on IRIX 6.2 and later, including 6.2 systems without `compiler_eoe.sw32.lib`. Release: [portable-irix6-r3](https://github.com/danifunker/byte-unixbench/releases/tag/portable-irix6-r3).
 
 | Binary | Flags | Runs on |
 |---|---|---|
-| [`ubench-irix6-mips3`](https://github.com/danifunker/byte-unixbench/releases/download/portable-irix6-r2/ubench-irix6-mips3) | `-n32 -mips3` | R4000/R4400/R4600/R4700 and later |
-| [`ubench-irix6-mips4`](https://github.com/danifunker/byte-unixbench/releases/download/portable-irix6-r2/ubench-irix6-mips4) | `-n32 -mips4 -r5000` | R5000, RM5200, RM7000, R8000, R10000 and later |
-| [`ubench-irix6-mips3-r5k`](https://github.com/danifunker/byte-unixbench/releases/download/portable-irix6-r2/ubench-irix6-mips3-r5k) | `-n32 -mips3 -r5000` | R4000 and later (scheduling variant) |
-| [`ubench-irix6-mips4-default`](https://github.com/danifunker/byte-unixbench/releases/download/portable-irix6-r2/ubench-irix6-mips4-default) | `-n32 -mips4` (MIPSpro's default scheduling) | R5000 and later (scheduling variant) |
+| [`ubench-irix6-mips3`](https://github.com/danifunker/byte-unixbench/releases/download/portable-irix6-r3/ubench-irix6-mips3) | `-n32 -mips3` | R4000/R4400/R4600/R4700 and later |
+| [`ubench-irix6-mips4`](https://github.com/danifunker/byte-unixbench/releases/download/portable-irix6-r3/ubench-irix6-mips4) | `-n32 -mips4 -r5000` | R5000, RM5200, RM7000, R8000, R10000 and later |
+| [`ubench-irix6-mips3-r5k`](https://github.com/danifunker/byte-unixbench/releases/download/portable-irix6-r3/ubench-irix6-mips3-r5k) | `-n32 -mips3 -r5000` | R4000 and later (scheduling variant) |
+| [`ubench-irix6-mips4-default`](https://github.com/danifunker/byte-unixbench/releases/download/portable-irix6-r3/ubench-irix6-mips4-default) | `-n32 -mips4` (MIPSpro's default scheduling) | R5000 and later (scheduling variant) |
 
-**Tested on:** an emulated R5000 Indy (IRIS) only. They haven't been run on real hardware yet.
+**Tested on:** `mips3` and `mips3-r5k` on IRIX 6.2 (MiSTer Indy core, R4600) and IRIX 6.5 (IRIS). The MIPS IV builds have only run under IRIS (R5000). On an R4x00, IRIX refuses the MIPS IV builds with "Program not supported by architecture".
 
 ### SGI IRIX 5.3 (o32)
 
